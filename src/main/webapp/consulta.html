@@ -1,0 +1,30 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+<script> 
+function validar() { 
+	var numero, let, letras, formato; 
+	letras = 'TRWAGMYFPDXBNJZSQVHLCKET';   
+	formato = /^\d{8}[a-zA-Z]$/; 
+	dni = document.forms["formulario"]["dni"].value; 
+	if(formato.test(dni)){ 
+	numero = dni.substr(0, dni.length-1); 
+	let = dni.substr(dni.length-1, 1); 
+	numero = numero % 23; 
+	letras=letras.substring(numero, numero+1); 
+	if (letras!=let) {alert("Letra errónea"); return false;} 
+	else return true; 
+	} 
+	else{alert("Formato erróneo"); return false;} 
+	} 
+</script> 
+</head> 
+<body>
+<h1>Consulta</h1>
+<form name="formulario" action="consulta" method="POST">
+<p>DNI: <input type="text" name="dni"> </p>
+<input type="submit" name="enviar" value="Enviar" onClick = "return validar();">
+</form>
+<h2></h2>
+</body>
+</html>

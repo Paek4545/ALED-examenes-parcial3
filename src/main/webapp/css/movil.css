@@ -1,0 +1,5 @@
+@charset "UTF-8";
+header {display:none;}
+/* también se puede poner como h1, img{display:none;}*/
+h2{color:red;}
+h1, footer{display:none;}
